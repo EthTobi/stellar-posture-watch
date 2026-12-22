@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-22T15:53Z (merge main; hold workflow permissions, the probe fixture and a Gauge version matrix)
+Last updated: 2026-12-22T16:16Z (merge main for PR #290)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1232,13 +1232,50 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   `tests/test_scripts_check_actionpy_input_refs.py` pins dot and bracket spellings, multiple
   references, name boundaries and malformed brackets. Production code, escaping and the
   hidden state comment are unchanged. **Issue:** #198.
-- [x] **9.160** Hold the exit-3 probe's `config:` value in `self-check.yml` to `PROBE_POLICY`, in `tests/test_workflows_probe_fixture.py`. **Issue:** #112.
+- [x] **9.160** Pin `ends_body` boundary behaviour in `scripts/check_action.py:72`. Done-when:
+  `tests/test_scripts_check_actionpy_ends_body.py` calls `ends_body()` with same-level YAML
+  key/list boundaries and with a representative more-indented shell line, asserting the
+  returned boundary booleans. Production code, escaping, and the hidden state comment are
+  unchanged. **Issue:** #199.
+- [x] **9.161** Pin `run_blocks` boundary behaviour in `scripts/check_action.py:87`. Done-when:
+  `tests/test_scripts_check_actionpy_run_blocks.py` calls `run_blocks()` with a next-step
+  boundary and with a representative inline `run:` body, asserting the returned line numbers
+  and bodies. Production code, escaping, and the hidden state comment are unchanged. **Issue:** #200.
+- [x] **9.162** Pin `step_spans` boundary behaviour in `scripts/check_action.py:121`. Done-when:
+  `tests/test_scripts_check_actionpy_step_spans.py` calls `step_spans()` with a next-step
+  boundary and with a representative single-step body, asserting the returned line numbers and
+  bodies. Production code, escaping, and the hidden state comment are unchanged. **Issue:** #201.
+- [x] **9.163** Pin `step_env_names` boundary behaviour in `scripts/check_action.py:132`. Done-when:
+  `tests/test_scripts_check_actionpy_step_env_names.py` calls `step_env_names()` with an `env:`
+  mapping ending at the next non-env line and with representative mappings, asserting only input
+  references bound through `env:` are returned. Production code, escaping, and the hidden state
+  comment are unchanged. **Issue:** #202.
+- [x] **9.164** Hold the site spec table and the example workflow to `action.yml`. Done-when:
+  `tests/test_site_spec_table.py` parses the spec-table rows and the indented `inputs:` block,
+  compares names, requirement badges and defaults, checks every `with:` key in
+  `example/workflow.yml` is documented, and fixes the `config` default cell to
+  `.posture/gauge.toml`. **Issue:** #138.
+- [x] **9.165** Require a roadmap changelog row when a task checkbox moves. Done-when:
+  `scripts/check_roadmap_touched.sh` fails when the diff contains a changed `- [ ]`, `- [x]` or
+  `- [~]` task line and no added `| YYYY-MM-DD |` row, while a documentation-only bump and a
+  task change with a row still pass; `tests/test_roadmap_changelog_row.py` covers both shapes
+  in a scratch repository. **Issue:** #139.
+- [x] **9.166** Map every in-scope `SECURITY.md` bullet to the tests that prove it. Done-when:
+  `tests/test_security_claims.py` holds one row per in-scope bullet with claim text, test ids
+  and fixtures, resolves every id through `unittest.defaultTestLoader`, and holds the
+  `SECURITY.md` case count to the distinct test ids in the table. **Issue:** #140.
+- [x] **9.167** Hold the report contract table to the renderer's behaviour. Done-when:
+  `tests/test_contract_table.py` parses the `ARCHITECTURE.md` section 2 table, proves each
+  refused path exits 2 when removed, proves each display-only path renders its documented
+  empty, zero or `(none)` value, and proves the not-load-bearing paths leave the body
+  unchanged. **Issue:** #141.
+- [x] **9.168** Hold the exit-3 probe's `config:` value in `self-check.yml` to `PROBE_POLICY`, in `tests/test_workflows_probe_fixture.py`. **Issue:** #112.
 
-- [x] **9.161** Record the step that justifies each workflow permission in `tests/test_workflows_least_privilege.py`; `pull_request` workflows hold no write scope. **Issue:** #114.
+- [x] **9.169** Record the step that justifies each workflow permission in `tests/test_workflows_least_privilege.py`; `pull_request` workflows hold no write scope. **Issue:** #114.
 
-- [x] **9.162** Pin `roadmap-check.yml` to the exact map `contents: read` in `tests/test_workflows_roadmap_permissions.py`. **Issue:** #116.
+- [x] **9.170** Pin `roadmap-check.yml` to the exact map `contents: read` in `tests/test_workflows_roadmap_permissions.py`. **Issue:** #116.
 
-- [x] **9.163** Add the manual `gauge-matrix.yml`, running the pinned and a candidate Gauge commit side by side, held by `tests/test_workflows_gauge_matrix.py`. **Issue:** #118.
+- [x] **9.171** Add the manual `gauge-matrix.yml`, running the pinned and a candidate Gauge commit side by side, held by `tests/test_workflows_gauge_matrix.py`. **Issue:** #118.
 
 - [x] **9.128** Put the ROADMAP changelog back in date order and keep it there. Done-when: section 8 rows are non-increasing by date with existing intra-date order left alone, the stray blank line inside the changelog table is gone, and `tests/test_roadmap_changelog_order.py` extracts only section 8, collects every `| YYYY-MM-DD |` row across blank lines, and names both row dates when order breaks. **Issue:** #142.
 - [x] **9.129** Hold the mypy target list to the scripts tree. Done-when: `scripts/sync_readme.py` and `scripts/lock_dev_requirements.py` appear in the explicit `pyproject.toml` mypy files list, `mypy` succeeds on the expanded list, and `tests/test_mypy_targets.py` fails when a script is added to the tree and not the list and when a listed file is deleted. **Issue:** #143.
@@ -1326,7 +1363,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 162 | 162 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 170 | 170 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1335,6 +1372,11 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-22T16:13Z | Close #138-#141: add `tests/test_site_spec_table.py` and correct the site `config` default to `.posture/gauge.toml`; require a changelog row in `scripts/check_roadmap_touched.sh` when a task checkbox moves; add the `SECURITY.md` in-scope claims matrix and count; add `tests/test_contract_table.py` for the `ARCHITECTURE.md` contract table; regenerate progress and README metrics. | 9.164, 9.165, 9.166, 9.167 |
+| 2026-12-22T16:11Z | Add focused boundary and representative unit tests for `check_action.step_env_names` (#202), proving an `env:` mapping stops at its next non-env line and collects input references from representative mappings. No production code, escaping, or hidden state comment changes; regenerate the progress table and README metrics. | 9.163 |
+| 2026-12-22T16:08Z | Add focused boundary and representative unit tests for `check_action.step_spans` (#201), proving a new `name:` or `uses:` item ends the previous step and a representative body remains intact through end of input. No production code, escaping, or hidden state comment changes; regenerate the progress table and README metrics. | 9.162 |
+| 2026-12-22T16:06Z | Add focused boundary and representative unit tests for `check_action.run_blocks` (#200), proving a block scalar ends at the next step and an inline `run:` remains intact through end of input. No production code, escaping, or hidden state comment changes; regenerate the progress table and README metrics. | 9.161 |
+| 2026-12-22T16:03Z | Add focused boundary and representative unit tests for `check_action.ends_body` (#199), proving same-level YAML keys and step items end a `run:` body while a more-indented shell line remains inside it. No production code, escaping, or hidden state comment changes; regenerate the progress table and README metrics. | 9.160 |
 | 2026-12-22T15:49Z | Close the four contract guards: `tests/test_workflow_pins.py` walks every workflow and the example for full-sha pins with release comments, `watch.yml` keys its concurrency group and title bindings by a new `title` dispatch input with the default fallback, `tests/test_action_outputs_contract.py` pins the four core outputs and their steps plus the shipped `sarif-path`, and `tests/test_sync_state_contract.py` pins `BODY_LIMIT`, `MARKER_PREFIX` and all three `fit_body` returns. Regenerate progress, README metrics and the test badge. | 9.156, 9.157, 9.158, 9.159 |
 | 2026-12-22T12:00Z | Pin `RUN_BLOCK`, `RUN_INLINE`, `SHELL_KEY` and `USING_KEY` boundary behaviour in `scripts/check_action.py` with four focused stdlib-only test modules (#191-#194). Production code, renderer escaping and the hidden state comment are unchanged; regenerate the progress table and README metrics for 1185 tests. | 9.148, 9.149, 9.150, 9.151 |
 | 2026-12-22T05:00Z | Add focused boundary tests for the four remaining `check_action` detection patterns: `INPUT_REF` (#187), `STEP_ID` (#188), `STEP_START` (#189) and `RUN_ANY` (#190). Each module calls the pattern with strings only, never the network, and pins the boundary on both sides plus a representative non-boundary input so a loosened or tightened pattern fails here before a consumer sees it. No production code, renderer escaping or hidden state comment change; regenerate the progress table and README metrics for 1187 tests. | 9.144, 9.145, 9.146, 9.147 |
